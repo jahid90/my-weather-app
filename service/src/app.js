@@ -1,4 +1,5 @@
 // core modules
+const fs = require('fs');
 const path = require('path');
 
 // npm modules
@@ -31,7 +32,15 @@ app.use(cors());
 app.use(express.static(staticResourcesPath));
 app.set('view engine', 'hbs');
 app.set('views', viewsPath);
-hbs.registerPartials(partialsPath);
+for (const filename of fs.readdirSync(partialsPath)) {
+    const matches = /^([^.]+)\.hbs$/.exec(filename);
+    if (!matches) {
+        continue;
+    }
+    const name = matches[1].replace(/[^a-zA-Z0-9-]+/g, '_');
+    const template = fs.readFileSync(path.join(partialsPath, filename), 'utf8');
+    hbs.registerPartial(name, template);
+}
 
 // App routes
 const routes = [
