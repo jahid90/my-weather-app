@@ -15,8 +15,8 @@
     "vue-router": "4.6.5"
   },
   "devDependencies": {
-    "@babel/core": "7.29.21",
-    "@babel/eslint-parser": "7.29.20",
+    "@babel/core": "8.1.9",
+    "@babel/eslint-parser": "8.1.8",
     "@vue/cli-plugin-babel": "5.0.9",
     "@vue/cli-plugin-eslint": "5.0.9",
     "@vue/cli-service": "5.0.9",
