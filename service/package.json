@@ -16,7 +16,7 @@
         "hbs": "^4.0.4"
     },
     "devDependencies": {
-        "jest": "29.7.0",
+        "jest": "30.5.2",
         "nodemon": "2.0.22",
         "supertest": "7.3.2"
     },
