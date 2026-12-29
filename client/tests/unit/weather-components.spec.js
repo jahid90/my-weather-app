@@ -78,6 +78,46 @@ describe('WeatherDetailsComponent', () => {
         wrapper.unmount();
         errorSpy.mockRestore();
     });
+
+    it('uses window.env.SERVICE_ENDPOINT when configured', async () => {
+        const previousEnv = window.env;
+        let wrapper;
+        try {
+            window.env = { SERVICE_ENDPOINT: 'https://weather.example.com/api/weather' };
+            axios.get.mockResolvedValueOnce({
+                data: {
+                    data: {
+                        query: 'Denver',
+                        country: 'US',
+                        weather: {
+                            temperature: 10,
+                            summary: 'Windy',
+                            icon: 'wind',
+                        },
+                    },
+                },
+            });
+
+            wrapper = mount(WeatherDetailsComponent);
+            EventBus.emit('weather:location:change', { location: 'Denver' });
+            await flushPromises();
+
+            expect(axios.get).toHaveBeenCalledWith('https://weather.example.com/api/weather', {
+                params: { location: 'Denver' },
+            });
+            expect(wrapper.text()).toContain('Denver');
+            expect(wrapper.find('.icon i').classes()).toContain('wi-day-windy');
+        } finally {
+            if (wrapper) {
+                wrapper.unmount();
+            }
+            if (previousEnv === undefined) {
+                delete window.env;
+            } else {
+                window.env = previousEnv;
+            }
+        }
+    });
 });
 
 describe('WeatherPage integration', () => {
