@@ -1,4 +1,15 @@
+.git
+.github
+.gitignore
 node_modules/
+dist/
+tests/
+coverage/
+.env
+.env.*
+*.env
+npm-debug.log*
 Dockerfile*
 .dockerignore
 heroku.yml
+.prettierrc
