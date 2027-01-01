@@ -1,21 +1,23 @@
-# Build server
-FROM registry.jahiduls.mint/node:16-alpine as builder
+# Build stage
+FROM docker.io/library/node:22-alpine AS builder
 
-RUN npm i -g pnpm
+RUN npm i -g pnpm@7
 
 WORKDIR /assets
 
-COPY package.json pnpm-lock.yaml .
-RUN pnpm install
+COPY package.json pnpm-lock.yaml .npmrc ./
+RUN pnpm install --frozen-lockfile
 
-COPY . .
-RUN pnpm build
+COPY . ./
+RUN pnpm run build
 
 # Production server
-FROM registry.jahiduls.mint/nginx:alpine
+FROM docker.io/nginxinc/nginx-unprivileged:alpine
 
-COPY --from=builder /assets/dist /usr/share/nginx/html/
+COPY --from=builder /assets/dist/ /usr/share/nginx/html/
 
-EXPOSE 80
+USER 101
+
+EXPOSE 8080
 
 CMD ["nginx", "-g", "daemon off;"]
