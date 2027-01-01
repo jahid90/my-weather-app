@@ -1,5 +1,5 @@
 # Install production dependencies
-FROM docker.io/library/node:22-alpine AS deps
+FROM docker.io/library/node:26-alpine AS deps
 
 RUN npm i -g pnpm@7
 
@@ -9,7 +9,7 @@ COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --prod --frozen-lockfile
 
 # Production runtime
-FROM docker.io/library/node:22-alpine
+FROM docker.io/library/node:26-alpine
 
 WORKDIR /usr/src/app
 

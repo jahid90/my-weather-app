@@ -1,5 +1,5 @@
 # Build stage
-FROM docker.io/library/node:22-alpine AS builder
+FROM docker.io/library/node:26-alpine AS builder
 
 RUN npm i -g pnpm@7
 
